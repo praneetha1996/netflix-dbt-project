@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: netflix_raw
+    description: Raw Netflix catalog data loaded from the downloaded CSV file.
+    schema: main
+    tables:
+      - name: raw_netflix_titles
+        description: One row per Netflix title from the source CSV.

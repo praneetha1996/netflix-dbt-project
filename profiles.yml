@@ -1,0 +1,8 @@
+netflix_dbt_project:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: netflix.duckdb
+      schema: main
+      threads: 1

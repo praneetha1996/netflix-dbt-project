@@ -1,0 +1,14 @@
+name: netflix_dbt_project
+version: '1.0.0'
+config-version: 2
+
+profile: netflix_dbt_project
+
+model-paths: ["models"]
+
+models:
+  netflix_dbt_project:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

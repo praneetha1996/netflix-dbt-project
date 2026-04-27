@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# dbt generated files
+target/
+logs/
+dbt_packages/
+.user.yml
+
+# Local database artifacts
+*.duckdb
+*.duckdb.wal
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
