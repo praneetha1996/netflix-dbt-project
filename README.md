@@ -29,12 +29,17 @@ dbt_project/
     netflix_titles.csv
   models/
     staging/
+      schema.yml
       src_netflix.yml
       stg_netflix_titles.sql
     marts/
       mart_content_type_summary.sql
       mart_country_summary.sql
+      mart_genre_summary.sql
       mart_rating_summary.sql
+      schema.yml
+  tests/
+    assert_release_year_not_in_future.sql
   dbt_project.yml
   profiles.yml
   load_csv_to_duckdb.py
@@ -207,6 +212,21 @@ Which ratings are most common?
 How are ratings split between Movies and TV Shows?
 ```
 
+### Genre Summary
+
+File:
+
+```text
+models/marts/mart_genre_summary.sql
+```
+
+Answers:
+
+```text
+Which Netflix genres/categories have the most titles?
+How are genres split between Movies and TV Shows?
+```
+
 ## Step 6: Run dbt
 
 Check the dbt project and DuckDB connection:
@@ -219,6 +239,18 @@ Build the staging view and mart tables:
 
 ```powershell
 dbt run --profiles-dir .
+```
+
+Run data quality tests:
+
+```powershell
+dbt test --profiles-dir .
+```
+
+Generate dbt documentation metadata:
+
+```powershell
+dbt docs generate --profiles-dir .
 ```
 
 ## Step 7: View Results In DuckDB
@@ -274,13 +306,10 @@ raw_netflix_titles
    -> stg_netflix_titles
       -> mart_content_type_summary
       -> mart_country_summary
+      -> mart_genre_summary
       -> mart_rating_summary
 ```
 
 ## Next Learning Steps
 
-- Add dbt tests in YAML
-- Run `dbt test`
-- Generate dbt docs
-- Add a genre mart by splitting `listed_in`
 - Add a dashboard or notebook on top of the mart tables

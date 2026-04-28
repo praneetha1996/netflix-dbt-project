@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: mart_content_type_summary
+    description: One row per content type with title counts and release year range.
+    columns:
+      - name: content_type
+        tests:
+          - not_null
+          - unique
+      - name: total_titles
+        tests:
+          - not_null
+
+  - name: mart_country_summary
+    description: One row per country with title counts split by Movies and TV Shows.
+    columns:
+      - name: country
+        tests:
+          - not_null
+          - unique
+      - name: total_titles
+        tests:
+          - not_null
+
+  - name: mart_rating_summary
+    description: One row per rating with title counts split by Movies and TV Shows.
+    columns:
+      - name: rating
+        tests:
+          - not_null
+          - unique
+      - name: total_titles
+        tests:
+          - not_null
+
+  - name: mart_genre_summary
+    description: One row per genre/category after splitting the comma-separated listed_in field.
+    columns:
+      - name: genre
+        tests:
+          - not_null
+          - unique
+      - name: total_titles
+        tests:
+          - not_null
